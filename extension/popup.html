@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
+    <title>volumeBooster</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <img src="icons/icon48.png" alt="" width="24" height="24">
+      <h1>volumeBooster</h1>
+      <span id="hostname" class="hostname"></span>
+    </header>
+
+    <label id="targetRow" class="targetRow" hidden>
+      Controlar
+      <select id="targetSelect"></select>
+    </label>
+
+    <p id="unsupportedNotice" class="notice" hidden>
+      Esta página no permite extensiones. Prueba en una web normal o recarga la pestaña.
+    </p>
+
+    <!-- Visible desde el primer pintado: Vivaldi dimensiona el popup con el contenido
+         inicial y mostrarlo después produce un salto de tamaño. -->
+    <main id="controls" inert>
+      <section aria-labelledby="volumeLabel">
+        <div class="volumeHeading">
+          <label id="volumeLabel" for="volumeSlider">Volumen</label>
+          <output id="volumeOutput" for="volumeSlider">100%</output>
+        </div>
+        <input id="volumeSlider" type="range" min="0" max="500" step="5" value="100">
+        <div class="quickButtons" role="group" aria-label="Volúmenes rápidos">
+          <button type="button" data-volume="100">100%</button>
+          <button type="button" data-volume="200">200%</button>
+          <button type="button" data-volume="300">300%</button>
+          <button type="button" data-volume="500">500%</button>
+          <button type="button" id="resetButton" title="Volumen y pistas al 100%">Reset</button>
+        </div>
+        <div id="notices" class="notices" role="status">
+          <p id="highVolumeNotice" class="notice danger" hidden>
+            Volumen muy alto: riesgo de distorsión y de dañar altavoces o auditivos.
+          </p>
+          <p id="gestureNotice" class="notice" hidden>
+            Haz clic en la página para que el navegador permita amplificar el audio.
+          </p>
+          <p id="captureNotice" class="notice" hidden>
+            No se ha podido capturar el audio de la pestaña. Cierra y vuelve a abrir este
+            menú, y comprueba que ninguna otra extensión la esté capturando.
+          </p>
+          <p id="panelNotice" class="notice" hidden>
+          Vivaldi no permite capturar el audio de un panel web. Abre esta página en una
+          pestaña para amplificarla.
+        </p>
+        <p id="silentNotice" class="notice" hidden>
+            Una pista no entrega audio por restricciones de origen (CORS). Recarga la página
+            y usa el modo pestaña completa.
+          </p>
+          <p id="unavailableNotice" class="notice" hidden>
+            La página u otra extensión ya controla el audio de alguna pista. Usa el modo
+            pestaña completa.
+          </p>
+          <p id="blockedNotice" class="notice" hidden>
+            Alguna pista es de origen cruzado (CORS) y no se puede amplificar por separado.
+            Usa el modo pestaña completa.
+          </p>
+          <button type="button" id="useTabModeButton" hidden>Usar pestaña completa</button>
+        </div>
+      </section>
+
+      <fieldset class="modeSelector">
+        <legend>Modo</legend>
+        <label><input type="radio" name="mode" value="auto"><span>Auto</span></label>
+        <label><input type="radio" name="mode" value="element"><span>Por pista</span></label>
+        <label><input type="radio" name="mode" value="tab"><span>Pestaña completa</span></label>
+      </fieldset>
+
+      <section aria-labelledby="tracksTitle">
+        <h2 id="tracksTitle">Pistas</h2>
+        <p id="tracksHint" class="hint">Buscando pistas...</p>
+        <ul id="trackList" class="trackList"></ul>
+      </section>
+
+      <section class="options" aria-label="Opciones">
+        <label class="switchRow">
+          <span>Limitador <small>Reduce la distorsión al amplificar</small></span>
+          <input id="limiterSwitch" type="checkbox" role="switch">
+        </label>
+        <label class="switchRow">
+          <span>Recordar ajustes por sitio <small id="rememberHint"></small></span>
+          <input id="rememberSwitch" type="checkbox" role="switch">
+        </label>
+      </section>
+    </main>
+
+    <template id="trackTemplate">
+      <li class="track">
+        <div class="trackHeading">
+          <span class="trackName"></span>
+          <output class="trackOutput"></output>
+          <input class="trackSwitch" type="checkbox" role="switch">
+        </div>
+        <input class="trackSlider" type="range" min="0" max="500" step="5">
+        <small class="trackStatus"></small>
+      </li>
+    </template>
+  </body>
+</html>

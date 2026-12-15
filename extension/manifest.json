@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "volumeBooster",
+  "version": "0.8.0",
+  "description": "Sube el volumen de una pestaña hasta el 500% y elige qué pistas de audio se amplifican.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "tabCapture", "offscreen", "storage", "scripting", "commands"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "action": {
+    "default_title": "volumeBooster",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "volumeUp": {
+      "suggested_key": { "default": "Alt+Shift+Up" },
+      "description": "Subir el volumen un 25%"
+    },
+    "volumeDown": {
+      "suggested_key": { "default": "Alt+Shift+Down" },
+      "description": "Bajar el volumen un 25%"
+    },
+    "volumeReset": {
+      "suggested_key": { "default": "Alt+Shift+0" },
+      "description": "Restablecer el volumen al 100%"
+    }
+  }
+}

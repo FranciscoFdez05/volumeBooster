@@ -1,0 +1,12 @@
+.env
+*.db
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+.claude/agent-memory*/
+
+# Empaquetado de la extensión
+*.crx
+*.pem
+*.zip
